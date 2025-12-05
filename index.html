@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>NeoMed Healthcare - Quality Medicines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(to bottom, #f5f7fa 0%, #e8eef3 100%);
+            min-height: 100vh;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 1.2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid rgba(102, 126, 234, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #fff 0%, #a8c5f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo::before {
+            content: "⚕️";
+            font-size: 2.5rem;
+            -webkit-text-fill-color: initial;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.8rem;
+            transition: transform 0.3s;
+            padding: 0.5rem;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.03);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(255, 71, 87, 0.4);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.03) 0%, rgba(15, 52, 96, 0.08) 100%);
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .products {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+            min-height: 340px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+            border-color: rgba(15, 52, 96, 0.12);
+        }
+
+        .product-icon {
+            font-size: 4.5rem;
+            margin-bottom: 1.2rem;
+            text-align: center;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+            text-align:center;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1.2rem;
+            min-height: 60px;
+            line-height: 1.5;
+            font-size:0.98rem;
+            text-align:center;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align:center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .quantity-btn {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(26, 26, 46, 0.3);
+        }
+
+        .quantity-btn:hover { transform: scale(1.08); }
+        .quantity-btn:active { transform: scale(0.95); }
+
+        .quantity-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+            color: #1a1a2e;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(26, 26, 46, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 26, 46, 0.4);
+        }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+
+        .cart-modal.active { display: flex; }
+
+        .cart-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 750px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 1rem;
+        }
+
+        .cart-header h2 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.6rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-cart:hover {
+            background: rgba(0,0,0,0.06);
+            transform: rotate(90deg);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+            gap: 1rem;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            flex-wrap:wrap;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            color: #1a1a2e;
+            font-size: 1.05rem;
+        }
+
+        .cart-item-price {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .remove-btn {
+            background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+        }
+
+        .remove-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 71, 87, 0.4);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 3px solid #1a1a2e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(26, 26, 46, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(26, 26, 46, 0.4);
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+            z-index: 3000;
+            animation: slideIn 0.4s ease-out;
+            display: none;
+            font-weight: 600;
+        }
+
+        .notification.show { display: block; }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to   { transform: translateX(0); opacity: 1; }
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+
+        footer p { margin: 0.5rem 0; }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo { font-size: 1.6rem; }
+            .logo::before { font-size: 2rem; }
+            nav ul { gap: 1rem; font-size: 0.95rem; }
+            nav a { padding: 0.4rem 0.8rem; }
+            .cart-icon { font-size: 1.6rem; }
+            .hero { padding: 3rem 0; }
+            .hero h1 { font-size: 2.2rem; padding: 0 1rem; }
+            .hero p { font-size: 1.1rem; padding: 0 1.5rem; }
+            .section-title { font-size: 2rem; padding: 0 1rem; }
+            .products { padding: 3rem 0; }
+            .products-grid { grid-template-columns: 1fr; padding: 0 1rem; gap: 2rem; }
+            .product-card { padding: 1.8rem; }
+            .product-icon { font-size: 3.5rem; }
+            .product-name { font-size: 1.4rem; }
+            .product-price { font-size: 1.8rem; }
+            .cart-content { width: 95%; padding: 2rem; max-height: 90vh; }
+            .cart-header h2 { font-size: 1.6rem; }
+            .close-cart { font-size: 2rem; }
+            .cart-item { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1rem; }
+            .cart-item-quantity { width: 100%; justify-content: center; margin: 0.5rem 0; }
+            .remove-btn { width: 100%; padding: 0.8rem; }
+            .cart-total { font-size: 1.5rem; }
+            .checkout-btn { padding: 1.2rem; font-size: 1.1rem; }
+            .notification { right: 10px; left: 10px; top: 90px; font-size: 0.95rem; padding: 1rem 1.5rem; }
+            footer { padding: 2rem 0; font-size: 0.9rem; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 1.4rem; }
+            .logo::before { font-size: 1.6rem; }
+            nav ul { gap: 0.5rem; font-size: 0.85rem; }
+            nav a { padding: 0.3rem 0.6rem; }
+            .hero { padding: 2rem 0; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 1.6rem; }
+            .products { padding: 2rem 0; }
+            .product-card { padding: 1.5rem; }
+            .product-icon { font-size: 3rem; }
+            .product-name { font-size: 1.2rem; }
+            .product-description { font-size: 0.9rem; }
+            .product-price { font-size: 1.6rem; }
+            .quantity-btn { width: 35px; height: 35px; font-size: 1.1rem; }
+            .quantity-display { font-size: 1.2rem; }
+            .add-to-cart-btn { padding: 1rem; font-size: 0.95rem; }
+            .cart-content { padding: 1.5rem; }
+            .cart-header h2 { font-size: 1.4rem; }
+            .cart-item-name { font-size: 1rem; }
+            .cart-total { font-size: 1.3rem; }
+            .checkout-btn { padding: 1rem; font-size: 1rem; }
+            .notification { font-size: 0.85rem; padding: 0.9rem 1.2rem; }
+            footer { padding: 2rem 0; font-size: 0.85rem; }
+        }
+
+        @media (max-width: 360px) {
+            .hero h1 { font-size: 1.5rem; }
+            .hero p { font-size: 0.9rem; }
+            .section-title { font-size: 1.4rem; }
+            .product-card { padding: 1.2rem; }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">NeoMed Healthcare</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div class="cart-icon" onclick="toggleCart()" aria-label="Open cart" role="button" tabindex="0">
+                        🛒 <span style="margin-left:6px">Cart</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Welcome to NeoMed Healthcare</h1>
+            <p>Your trusted partner in health and wellness. Quality medicines delivered with care.</p>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <section id="about" style="padding:2.5rem 0;">
+        <div class="container">
+            <h3 style="font-size:1.5rem;margin-bottom:0.8rem;color:#1a1a2e;">About NeoMed</h3>
+            <p style="color:#555;max-width:900px;">NeoMed Healthcare provides quality OTC and wellness products with clear descriptions. This demo page shows a simple add-to-cart flow — integrate with your backend or payment gateway when ready.</p>
+        </div>
+    </section>
+
+    <div class="cart-modal" id="cartModal" onclick="closeCartOnOutsideClick(event)">
+        <div class="cart-content" onclick="event.stopPropagation()">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">×</button>
+            </div>
+            <div id="cartItems"></div>
+            <div id="cartTotal"></div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"><span id="notificationText"></span></div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> NeoMed Healthcare. All rights reserved.</p>
+            <p>Quality medicines for a healthier tomorrow</p>
+        </div>
+    </footer>
+
+    <script>
+        // Products list (as requested — ensure names and descriptions)
+        const products = [
+            { id: 1, name: "Neorox Plus", description: "Advanced pain relief & anti-inflammatory medicine (tablet)", price: 299, icon: "💊" },
+            { id: 2, name: "Neorob DSR", description: "Dual action formula for acid reflux & gastric relief (sachets/tablets)", price: 349, icon: "⚡" },
+            { id: 3, name: "Cortnob", description: "Effective corticosteroid for inflammation & allergies (oral)", price: 279, icon: "💉" },
+            { id: 4, name: "Ninza Plus", description: "Complete nutritional supplement for overall wellness (capsules)", price: 399, icon: "🌿" },
+            { id: 5, name: "Ketoval (Itching Cream)", description: "Anti-fungal cream for itching and skin infections (topical)", price: 189, icon: "🧴" }
+        ];
+
+        // Cart data management (kept in-memory; can be easily wired to localStorage/backend)
+        let cart = [];
+        let quantities = {};
+        products.forEach(p => quantities[p.id] = 1);
+
+        // helper: format currency
+        function formatINR(n) {
+            return "₹" + n.toLocaleString('en-IN');
+        }
+
+        // Render product cards
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" aria-labelledby="pname-${product.id}">
+                    <div style="text-align:center;">
+                        <div class="product-icon" aria-hidden="true">${product.icon}</div>
+                        <div class="product-name" id="pname-${product.id}">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-price">${formatINR(product.price)}</div>
+                    </div>
+
+                    <div>
+                        <div class="quantity-selector" style="margin-top:10px;">
+                            <button class="quantity-btn" onclick="decreaseQuantity(${product.id})" aria-label="Decrease quantity">−</button>
+                            <span class="quantity-display" id="qty-${product.id}">${quantities[product.id]}</span>
+                            <button class="quantity-btn" onclick="increaseQuantity(${product.id})" aria-label="Increase quantity">+</button>
+                        </div>
+
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})" aria-label="Add ${product.name} to cart">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function increaseQuantity(productId) {
+            quantities[productId]++;
+            document.getElementById(`qty-${productId}`).textContent = quantities[productId];
+        }
+
+        function decreaseQuantity(productId) {
+            if (quantities[productId] > 1) {
+                quantities[productId]--;
+                document.getElementById(`qty-${productId}`).textContent = quantities[productId];
+            }
+        }
+
+        // Add to cart logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const qty = quantities[productId] || 1;
+
+            const existing = cart.find(i => i.id === productId);
+            if (existing) {
+                existing.quantity += qty;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    description: product.description,
+                    icon: product.icon,
+                    quantity: qty
+                });
+            }
+
+            // reset selector to 1
+            quantities[productId] = 1;
+            document.getElementById(`qty-${productId}`).textContent = 1;
+
+            updateCartCount();
+            showNotification(`${product.name} added to cart! ✓`);
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                renderCart();
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function closeCartOnOutsideClick(event) {
+            if (event.target.id === 'cartModal') toggleCart();
+        }
+
+        function renderCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartTotalDiv = document.getElementById('cartTotal');
+
+            if (!cart.length) {
+                cartItemsDiv.innerHTML = '<div class="cart-empty">🛒 Your cart is empty</div>';
+                cartTotalDiv.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                html += `
+                    <div class="cart-item" role="group" aria-label="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.icon} ${item.name}</div>
+                            <div class="cart-item-price">${formatINR(item.price)} × ${item.quantity} = <strong>${formatINR(itemTotal)}</strong></div>
+                        </div>
+
+                        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="updateCartQuantity(${index}, -1)" aria-label="Decrease ${item.name} quantity">−</button>
+                                <span style="font-weight:bold;min-width:30px;text-align:center;">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateCartQuantity(${index}, 1)" aria-label="Increase ${item.name} quantity">+</button>
+                            </div>
+
+                            <button class="remove-btn" onclick="removeFromCart(${index})" aria-label="Remove ${item.name}">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsDiv.innerHTML = html;
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotalDiv.innerHTML = `
+                <div class="cart-total" aria-live="polite">
+                    <span>Total:</span>
+                    <span>${formatINR(total)}</span>
+                </div>
+            `;
+        }
+
+        function updateCartQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            const name = cart[index].name;
+            cart.splice(index, 1);
+            updateCartCount();
+            renderCart();
+            showNotification(`${name} removed from cart`);
+        }
+
+        function checkout() {
+            if (!cart.length) {
+                showNotification('Your cart is empty! 🛒');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const itemsList = cart.map(i => `${i.name} (${i.quantity})`).join(', ');
+
+            // For demo, use alert. Replace with real checkout flow as needed.
+            alert(`✅ Order Confirmed!\n\nItems: ${itemsList}\nTotal: ${formatINR(total)}\n\nThank you for shopping with NeoMed Healthcare! 🎉`);
+
+            // clear cart
+            cart = [];
+            updateCartCount();
+            toggleCart();
+            showNotification('Order placed successfully! 🎉');
+        }
+
+        // Notification helper
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            notificationText.textContent = message;
+            notification.classList.add('show');
+
+            clearTimeout(window._notifTimeout);
+            window._notifTimeout = setTimeout(() => notification.classList.remove('show'), 3000);
+        }
+
+        // Smooth scroll for nav
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Close cart with Esc
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('cartModal').classList.contains('active')) toggleCart();
+            if (e.key === 'Enter') {
+                // accessible activation for cart icon
+                const active = document.activeElement;
+                if (active && active.classList && active.classList.contains('cart-icon')) toggleCart();
+            }
+        });
+
+        // Init
+        renderProducts();
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
